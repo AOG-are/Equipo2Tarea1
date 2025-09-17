@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Evolución histórica de la seguridad informática (1960–2025)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    
+     :root{
+      --bg:#fdfdfd;
+      --bg-image: url('https://ichef.bbci.co.uk/ace/ws/640/cpsprodpb/0789/production/_104692910_chipazul.jpg.webp');
+      --card:#ffffff;
+      --text:#333;
+      --muted:#666;
+      --pastel1:#5AA8F0;
+      --pastel2:#f9e2af;
+      --pastel3:#afefee;
+      --pastel4:#e3d0ff;
+      --pastel5:#d0f0c0;
+    }
+    *{box-sizing:border-box}
+    body{
+          margin:0;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background: var(--bg-image), var(--bg);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color:var(--text)
+
+    }
+
+    header{position:sticky;top:0;z-index:40;background:var(--pastel3);border-bottom:2px solid #ccc}
+    .wrap{max-width:1100px;margin:0 auto;padding:18px}
+    h1{font-size:clamp(24px,4vw,40px);margin:0;color:#222}
+    .subtitle{color:var(--muted);margin-top:6px}
+    .container{max-width:1100px;margin:26px auto;padding:0 18px 120px}
+    .decade{margin:28px 0 6px;background:var(--pastel2);padding:12px 16px;border-radius:12px;display:flex;align-items:center;gap:12px}
+    .decade h2{font-size:clamp(18px,3.2vw,26px);margin:0;color:#222}
+    
+    .timeline{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:30px}
+    .year{font-weight:700;color:#111}
+    .card{background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:0 4px 12px rgba(0,0,0,.1);border-left:8px solid var(--pastel4);position:relative;cursor:pointer;transition:all 0.3s ease;border:none;width:100%}
+    .card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.15);border-left-color:var(--pastel5)}
+    .card:active{transform:translateY(0)}
+    .card-content{display:flex;align-items:flex-start;gap:12px}
+    
+    .card-text{flex:1;text-align:left}
+    .footer{margin-top:48px;color:#444;font-size:14px;text-align:center}
+    .bibliography{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 4px 12px rgba(0,0,0,.1);margin-bottom:30px}
+    .bibliography p{margin:0 0 12px 0;text-indent:-36px;padding-left:36px;line-height:1.6}
+   
+    /* Modal Styles */
+    .modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+    .modal-overlay.active{display:flex}
+    .modal{background:var(--card);border-radius:20px;max-width:600px;width:90%;max-height:80vh;overflow-y:auto;position:relative;animation:modalSlideIn 0.3s ease-out}
+    .modal-header{background:linear-gradient(135deg, var(--pastel3), var(--pastel4));padding:24px;border-radius:20px 20px 0 0;text-align:center;position:relative}
+    .modal-close{position:absolute;top:16px;right:16px;background:rgba(255,255,255,0.9);border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all 0.2s ease}
+    .modal-close:hover{background:rgba(255,255,255,1);transform:scale(1.1)}
+    .modal-year{font-size:2.5em;font-weight:800;margin:0;color:#222}
+  
+    .modal-content{padding:24px}
+   
+    .modal-title{font-size:1.4em;font-weight:600;margin-bottom:16px;color:#222}
+    .modal-description{line-height:1.6;color:var(--muted);margin-bottom:20px}
+    .modal-details{background:var(--pastel1);padding:16px;border-radius:12px;margin-bottom:16px}
+    .modal-impact{background:var(--pastel5);padding:16px;border-radius:12px}
+    .detail-label{font-weight:600;color:#222;margin-bottom:4px}
+    .modal-image{width:100%;max-width:900px;height:400px;object-fit:contain;border-radius:12px;margin:16px 0;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
+    .modal-image-container{text-align:center;margin:16px 0}
+    .modal-image-caption{font-size:12px;color:var(--muted);margin-top:8px;font-style:italic}
+
+    @keyframes modalSlideIn{
+      from{opacity:0;transform:translateY(-50px) scale(0.95)}
+      to{opacity:1;transform:translateY(0) scale(1)}
+    }
+
+    @media (max-width: 768px) {
+      .timeline{grid-template-columns:1fr}
+      .modal{width:95%;max-height:90vh}
+      .modal-content{padding:16px}
+    }
+
+    /* ESTILOS PARA LA PORTADA */
+    .cover-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1000;
+    }
+     .cover-page.hidden {
+      display: none !important;
+    }
+
+    .cover-content {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+      max-width: 800px;
+      width: 100%;
+    }
+
+    .cover-title {
+      font-size: clamp(32px, 6vw, 48px);
+      margin-bottom: 16px;
+      color: #222;
+      font-weight: 800;
+    }
+     .enter-button {
+      background: linear-gradient(135deg, var(--pastel3), var(--pastel4));
+      color: #333;
+      border: none;
+      padding: 16px 32px;
+      font-size: 18px;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 24px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .enter-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    /* ESTILOS PARA OCULTAR LA LÍNEA DEL TIEMPO */
+    .timeline-content {
+      display: none !important;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .timeline-content.show {
+      display: block !important;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.3s ease;
+    }
+    .back-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: linear-gradient(135deg, var(--pastel1), var(--pastel2));
+  color: #333;
+  border: none;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 50;
+  display: none;
+}
+
+.back-button.show {
+  display: block;
+}
+
+.back-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+  </style>
+
+</head>
+<body>
+    <div class="cover-page" id="coverPage">
+    <div class="cover-content">
+      <h1 class="cover-title">Historia de la Seguridad Informática (1960–2025)</h1>
+      <p class="subtitle">"La consciencia del peligro es la mitad de la seguridad y de la salvación." -Ramón J.Sénder </p>
+
+    
+    <section style="background:var(--pastel1);padding:16px;border-radius:12px;margin: 24px 0;">
+      <h2>Equipo 2</h2>
+      <ul style="text-align: left;">
+        <li><b>Nombre:</b> García Gallegos Samantha — <b>Número de cuenta:</b> 31918138</li>
+        <li><b>Nombre:</b> Olvera González Arely — <b>Número de cuenta:</b> 319209608</li>
+        <li><b>Nombre:</b> Rosas Meza Isaías — <b>Número de cuenta:</b> 319004582</li>
+        <li><b>Nombre:</b> Sánchez Zamora Jesús — <b>Número de cuenta:</b> 422084798</li>
+        <li><b>Nombre:</b> Silva Alarcón Cristina — <b>Número de cuenta:</b> 319271108</li>
+      </ul>
+      <p><b>Fecha:</b> 18 de septiembre de 2025</p>
+      <p><b>Grupo:</b> 1</p>
+      <p><b>Materia:</b>  Seguridad Informática Básica</p>
+    </section>
+
+    <button class="enter-button" onclick="showTimeline()">📚 Explorar Línea del Tiempo</button>
+  </div>
+</div>
+
+ <!-- LÍNEA DEL TIEMPO  -->
+  <div class="timeline-content" id="timelineContent">
+    <header>
+      <div class="wrap">
+        <h1>Historia de la Seguridad Informática (1960–2025)</h1>
+        <p class="subtitle">Haz clic en cualquier año para más información.</p>
+      </div>
+    </header>
+
+  <main class="container">
+   
+
+    <div class="decade">
+      <div class="decade-icon">🖥️</div>
+      <h2>1960s</h2>
+    </div>
+    <div class="timeline" id="d1960s"></div>
+
+    <div class="decade">
+      <div class="decade-icon">🔐</div>
+      <h2>1970s</h2>
+    </div>
+    <div class="timeline" id="d1970s"></div>
+
+    <div class="decade">
+      <div class="decade-icon">🛡️</div>
+      <h2>1980s</h2>
+    </div>
+    <div class="timeline" id="d1980s"></div>
+
+    <div class="decade">
+      <div class="decade-icon">🌐</div>
+      <h2>1990s</h2>
+    </div>
+    <div class="timeline" id="d1990s"></div>
+
+    <div class="decade">
+      <div class="decade-icon">🦠</div>
+      <h2>2000s</h2>
+    </div>
+    <div class="timeline" id="d2000s"></div>
+
+    <div class="decade">
+      <div class="decade-icon">⚠️</div>
+      <h2>2010s</h2>
+    </div>
+    <div class="timeline" id="d2010s"></div>
+
+    <div class="decade">
+      <div class="decade-icon">🤖</div>
+      <h2>2020s</h2>
+    </div>
+    <div class="timeline" id="d2020s"></div>
+
+    <section class="bibliography">
+    <h2 style="margin-bottom: 16px; color: #222;">📚 Bibliografía</h2>
+    <p>Academia Lab. (s.f.). Ejecución del árbol de Navidad. <a href="https://academia-lab.com/enciclopedia/ejecucion-del-arbol-de-navidad/">https://academia-lab.com/enciclopedia/ejecucion-del-arbol-de-navidad/</a></p>
+    <p>Anderson, R. (2020). <em>Security engineering: A guide to building dependable distributed systems</em> (3ª ed.). Wiley.</p>
+    <p>Banco Mediolanum Blog. (s.f.). Cinco momentos estelares de la historia de la ciberseguridad. <a href="https://blog.bancomediolanum.es/5-momentos-estelares-de-la-historia-de-la-ciberseguridad/">https://blog.bancomediolanum.es/5-momentos-estelares-de-la-historia-de-la-ciberseguridad/</a></p>
+    <p>CaseGuard. (s.f.). La ley de fraude y abuso informático de 1986. <a href="https://caseguard.com/es/articles/la-ley-de-fraude-y-abuso-informatico-de-1986/">https://caseguard.com/es/articles/la-ley-de-fraude-y-abuso-informatico-de-1986/</a></p>
+    <p>Cert Coordination Center. (1988). <em>Computer emergency response team/coordination center</em>. Carnegie Mellon University. <a href="https://www.cert.org">https://www.cert.org</a></p>
+    <p>CertiProf. (s.f.). Evolution of cybersecurity: History and advances. CertiProf Blog. <a href="https://certiprof.com/es/blogs/news/evolution-cybersecurity-history-advances">https://certiprof.com/es/blogs/news/evolution-cybersecurity-history-advances</a></p>
+    <p>Cohen, F. (1984). Computer viruses: Theory and experiments. <em>Computers & Security, 6</em>(1), 22-35. <a href="https://doi.org/10.1016/0167-4048(87)90022-2">https://doi.org/10.1016/0167-4048(87)90022-2</a></p>
+    <p>Computer History Museum. (2025). Timeline of computer history. Sections 1961, 1969. <a href="https://www.computerhistory.org/timeline/">https://www.computerhistory.org/timeline/</a></p>
+    <p>Contreras, R. (2023, octubre 3). Los 10 ciberataques más grandes de la década. Computing. <a href="https://www.computing.es/seguridad/los-10-ciberataques-mas-grandes-de-la-decada/">https://www.computing.es/seguridad/los-10-ciberataques-mas-grandes-de-la-decada/</a></p>
+    <p>CTO Vision. (s.f.). The first great cyber crime: 1994 attack against Citibank. <a href="https://ctovision-com.translate.goog/the-first-great-cyber-crime-1994-attack-against-citibank/?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=es&_x_tr_pto=tc">https://ctovision-com.translate.goog/the-first-great-cyber-crime-1994-attack-against-citibank/</a></p>
+    <p>Diffie, W., & Hellman, M. E. (1976). New directions in cryptography. <em>IEEE Transactions on Information Theory, 22</em>(6), 644-654. <a href="https://doi.org/10.1109/TIT.1976.1055638">https://doi.org/10.1109/TIT.1976.1055638</a></p>
+    <p>ESET. (s.f.). Virus Michelangelo: el malware de los 90 con fecha programada de ataque. <a href="https://www.eset.com/latam/blog/cultura-y-seguridad-digital/virus-michelangelo-el-malware-de-los-90-con-fecha-programada-de-ataque/">https://www.eset.com/latam/blog/cultura-y-seguridad-digital/virus-michelangelo-el-malware-de-los-90-con-fecha-programada-de-ataque/</a></p>
+    <p>Evolución de la seguridad informática. (s.f.). Timetoast. <a href="https://www.timetoast.com/timelines/evolucion-de-la-seguridad-informatica-fce9a752-82e1-4345-9eab-cd4ba25c1ca4">https://www.timetoast.com/timelines/evolucion-de-la-seguridad-informatica-fce9a752-82e1-4345-9eab-cd4ba25c1ca4</a></p>
+    <p>Garfinkel, S., & Spafford, G. (2002). <em>Web security, privacy & commerce</em> (2ª ed.). O'Reilly Media.</p>
+    <p>Genbeta. (s.f.). Primer ransomware en la historia utilizaba SIDA como anzuelo para pedir rescate. <a href="https://www.genbeta.com/a-fondo/primer-ransomware-historia-utilizaba-sida-como-anzuelo-pedia-rescate-cheque-nunca-sabremos-que-se-creo">https://www.genbeta.com/a-fondo/primer-ransomware-historia-utilizaba-sida-como-anzuelo-pedia-rescate-cheque-nunca-sabremos-que-se-creo</a></p>
+    <p>IBM. (s.f.). DDoS: Qué es y cómo funciona. <a href="https://www.ibm.com/es-es/think/topics/ddos">https://www.ibm.com/es-es/think/topics/ddos</a></p>
+    <p>Inprosec. (s.f.). La historia de la RSA Conference. <a href="https://www.inprosec.com/la-historia-de-la-rsa-conference/">https://www.inprosec.com/la-historia-de-la-rsa-conference/</a></p>
+    <p>Instituto de Investigaciones Bibliográficas UNAM. (s.f.). Capítulo 1 definiciones e historia de la seguridad informática [PDF]. <a href="http://www.ptolomeo.unam.mx:8080/jspui/bitstream/132.248.52.100/217/4/A4.pdf">http://www.ptolomeo.unam.mx:8080/jspui/bitstream/132.248.52.100/217/4/A4.pdf</a></p>
+    <p>Interpolados. (s.f.). Los virus informáticos. <a href="https://interpolados.wordpress.com/wp-content/uploads/2018/06/los-virus-informaticos_-una-ame-yansenis-lopez-matachana.pdf">https://interpolados.wordpress.com/wp-content/uploads/2018/06/los-virus-informaticos_-una-ame-yansenis-lopez-matachana.pdf</a></p>
+    <p>IT Digital Media Group. (2025, junio 24). Evolución de la ciberseguridad hasta 2026. IT Digital Media Group. <a href="https://www.itdigitalsecurity.es/actualidad/2023/12/evolucion-de-la-ciberseguridad-hasta-2026">https://www.itdigitalsecurity.es/actualidad/2023/12/evolucion-de-la-ciberseguridad-hasta-2026</a></p>
+    <p>ITB. (2025, 1 de agosto). Vladimir Levin y el robo a Citibank: la historia del primer gran atraco informático. <a href="https://es.itb.co.jp/2025/08/01/vladimir-levin-y-el-robo-a-citibank-la-historia-del-primer-gran-atraco-informaticokorben/">https://es.itb.co.jp/2025/08/01/vladimir-levin-y-el-robo-a-citibank-la-historia-del-primer-gran-atraco-informaticokorben/</a></p>
+    <p>Kahn, D. (1996). <em>The codebreakers: The comprehensive history of secret communication from ancient times to the internet</em>. Scribner.</p>
+    <p>Kaspersky. (s.f.). Año 1987. Kaspersky Encyclopedia. <a href="https://encyclopedia.kaspersky.es/knowledge/year-1987/">https://encyclopedia.kaspersky.es/knowledge/year-1987/</a></p>
+    <p>La evolución de la seguridad informática. (s.f.). Scribd. <a href="https://es.scribd.com/document/452590934/La-evolucion-de-la-seguridad-informatica">https://es.scribd.com/document/452590934/La-evolucion-de-la-seguridad-informatica</a></p>
+    <p>Leppard Law. (s.f.). State vs. Federal computer crime laws [Imagen]. <a href="https://leppardlaw.com/wp-content/uploads/LL-Image-State-vs.-Federal-Computer-Crime-Laws-FE.webp">https://leppardlaw.com/wp-content/uploads/LL-Image-State-vs.-Federal-Computer-Crime-Laws-FE.webp</a></p>
+    <p>Loupen LATAM. (2022). Una breve historia de la contraseña y por qué es importante. LinkedIn. <a href="https://es.linkedin.com/pulse/una-breve-historia-de-la-contrase%C3%B1a-y-por-qu%C3%A9-es-importante-">https://es.linkedin.com/pulse/una-breve-historia-de-la-contrase%C3%B1a-y-por-qu%C3%A9-es-importante-</a></p>
+    <p>ManageEngine. (s.f.). Infografía: Evolución de la Ciberseguridad. ManageEngine. <a href="https://www.manageengine.com/latam/log-management/infografia-evolucion-ciberseguridad.html">https://www.manageengine.com/latam/log-management/infografia-evolucion-ciberseguridad.html</a></p>
+    <p>National Institute of Standards and Technology. (2024). <em>Post-quantum cryptography standards</em>. NIST. <a href="https://csrc.nist.gov/projects/post-quantum-cryptography">https://csrc.nist.gov/projects/post-quantum-cryptography</a></p>
+    <p>National Security Agency. (1985). <em>Trusted computer system evaluation criteria (Orange Book)</em>. Department of Defense.</p>
+    <p>NIST. (s.f.). Historia y cronología del Programa de Ciberseguridad del NIST. <a href="https://csrc.nist.gov/nist-cyber-history">https://csrc.nist.gov/nist-cyber-history</a></p>
+    <p>NordVPN. (s.f.). Historia de la ciberseguridad. NordVPN Blog. <a href="https://nordvpn.com/es/blog/historia-ciberseguridad/?srsltid=AfmBOoqbkQM-7tTcBdxKbd6uwQ2cZ6X6L0UqmF_qdizLifut3P42v9ng">https://nordvpn.com/es/blog/historia-ciberseguridad/</a></p>
+    <p>Organisation for Economic Co-operation and Development. (1980). Guidelines on the protection of privacy and transborder flows of personal data. OECD Publishing. <a href="https://www.oecd.org/sti/ieconomy/oecdguidelinesontheprotectionofprivacyandtransborderflowsofpersonaldata.htm">https://www.oecd.org/sti/ieconomy/oecdguidelinesontheprotectionofprivacyandtransborderflowsofpersonaldata.htm</a></p>
+    <p>Palentino Blog. (s.f.). Tendencias de Seguridad Informática (SI) para 2025: Habilidades clave y amenazas emergentes. Palentino.es. <a href="https://www.palentino.es/blog/tendencias-de-seguridad-informatica-si-para-2025-habilidades-clave-y-amenazas-emergentes/">https://www.palentino.es/blog/tendencias-de-seguridad-informatica-si-para-2025-habilidades-clave-y-amenazas-emergentes/</a></p>
+    <p>Pfleeger, C. P., Pfleeger, S. L., & Margulies, J. (2015). <em>Security in computing</em> (5ª ed.). Prentice Hall.</p>
+    <p>Pinimg. (s.f.). [Imagen de virus informático]. <a href="https://i.pinimg.com/736x/07/2d/03/072d03866a6010d39f95b5d3920c12ae.jpg">https://i.pinimg.com/736x/07/2d/03/072d03866a6010d39f95b5d3920c12ae.jpg</a></p>
+    <p>Prieto, E. (2023, enero 23). ¿Cuál es la historia de la Ciberseguridad? Saint Leo University. <a href="https://worldcampus.saintleo.edu/blog/historia-de-la-ciberseguridad">https://worldcampus.saintleo.edu/blog/historia-de-la-ciberseguridad</a></p>
+    <p>Rivest, R. L., Shamir, A., & Adleman, L. (1978). A method for obtaining digital signatures and public-key cryptosystems. <em>Communications of the ACM, 21</em>(2), 120-126. <a href="https://doi.org/10.1145/359340.359342">https://doi.org/10.1145/359340.359342</a></p>
+    <p>Schneier, B. (2015). <em>Applied cryptography: Protocols, algorithms, and source code in C</em> (2ª ed.). John Wiley & Sons.</p>
+    <p>Seguridad informática: amenazas, tipos y cómo proteger la empresa. (2025, marzo 11). Impacto TIC. <a href="https://impactotic.co/ciber-seguridad/seguridad-informatica-importancia-y-relevancia-en-el-contexto-actual/">https://impactotic.co/ciber-seguridad/seguridad-informatica-importancia-y-relevancia-en-el-contexto-actual/</a></p>
+    <p>Spafford, E. H. (1989). The internet worm program: An analysis. <em>ACM SIGCOMM Computer Communication Review, 19</em>(1), 17-57. <a href="https://doi.org/10.1145/66093.66095">https://doi.org/10.1145/66093.66095</a></p>
+    <p>Stallings, W. (2019). <em>Cryptography and network security: Principles and practice</em> (8ª ed.). Pearson.</p>
+    <p>Sutori. (s.f.). Historia de virus informáticos. <a href="https://www.sutori.com/es/historia/virus-informaticos--NXj44ZmU7xFiBFRgGQUtQBBK">https://www.sutori.com/es/historia/virus-informaticos--NXj44ZmU7xFiBFRgGQUtQBBK</a></p>
+    <p>Timetoast. (s.f.). Historia de la seguridad informática. Timetoast. <a href="https://www.timetoast.com/timelines/historia-de-la-seguridad-informatica-4c2042b5-d104-4429-9f1a-52e73ed0d88e">https://www.timetoast.com/timelines/historia-de-la-seguridad-informatica-4c2042b5-d104-4429-9f1a-52e73ed0d88e</a></p>
+    <p>U.S. Congress. (1986). Computer Fraud and Abuse Act of 1986, Pub. L. No. 99-474, 100 Stat. 1213. <a href="https://www.congress.gov/bill/99th-congress/house-bill/4718">https://www.congress.gov/bill/99th-congress/house-bill/4718</a></p>
+    <p>U.S. Department of Defense. (1973). Password security guidelines [Informe interno]. Departamento de Defensa de los Estados Unidos.</p>
+    <p>U.S. Department of Defense. (1985). Trusted Computer System Evaluation Criteria (DOD 5200.28-STD). Departamento de Defensa de los Estados Unidos. <a href="https://csrc.nist.gov/files/publications/fipspubs/rainbow/5200.28-std.pdf">https://csrc.nist.gov/files/publications/fipspubs/rainbow/5200.28-std.pdf</a></p>
+    <p>WeLiveSecurity. (2018, 5 de noviembre). Malware de los años 80: recordando virus informático Brain y gusano Morris. <a href="https://www.welivesecurity.com/la-es/2018/11/05/malware-anos-80-recordando-virus-informatico-brain-gusano-morris/">https://www.welivesecurity.com/la-es/2018/11/05/malware-anos-80-recordando-virus-informatico-brain-gusano-morris/</a></p>
+    <p>Whitman, M. E., & Mattord, H. J. (2021). <em>Principles of information security</em> (7ª ed.). Cengage Learning.</p>
+    <p>Wikipedia. (s.f.). Conferencia RSA. <a href="https://en-m-wikipedia-org.translate.goog/wiki/RSA_Conference?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=es&_x_tr_pto=tc">https://en-m-wikipedia-org.translate.goog/wiki/RSA_Conference</a></p>
+    <p>Young, A. (1974). PLATO system sabotage incident [Reporte no publicado]. Universidad de Illinois, Centro de Investigación de Computadoras.</p>
+    <p>Young, A., & Yung, M. (2004). <em>Malicious cryptography: Exposing cryptovirology</em>. John Wiley & Sons.</p>
+  </section>
+    <p class="footer">Página estática interactiva - Haz clic en cualquier año para conocer más detalles.</p>
+  </main>
+  <!-- Botón de regreso -->
+<button class="back-button" id="backButton" onclick="backToCover()">🏠 Regresar a Portada</button>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <button class="modal-close" onclick="closeModal()">×</button>
+        <div class="modal-year" id="modalYear"></div>
+        
+      </div>
+      <div class="modal-content">
+        <div class="modal-icon" id="modalIcon"></div>
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <div class="modal-image-container" id="modalImageContainer" style="display:none;">
+          <img class="modal-image" id="modalImage" alt="">
+          <div class="modal-image-caption" id="modalImageCaption"></div>
+        </div>
+        <p class="modal-description" id="modalDescription"></p>
+        <div class="modal-details">
+          <div class="detail-label">📋 Detalles:</div>
+          <div id="modalDetails"></div>
+        </div>
+        <div class="modal-impact">
+          <div class="detail-label">🎯 Impacto en la Seguridad:</div>
+          <div id="modalImpact"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showTimeline() {
+    const coverPage = document.getElementById('coverPage');
+    const timelineContent = document.getElementById('timelineContent');
+    const backButton = document.getElementById('backButton');
+  
+    // Ocultar portada completamente
+    coverPage.classList.add('hidden');
+    
+    // Mostrar línea del tiempo
+    timelineContent.classList.add('show');
+    
+    // Mostrar botón de regreso
+    backButton.classList.add('show');
+    
+    // Permitir scroll
+    document.body.style.overflow = 'auto';
+    }
+
+    function backToCover() {
+  const coverPage = document.getElementById('coverPage');
+  const timelineContent = document.getElementById('timelineContent');
+  const backButton = document.getElementById('backButton');
+  
+  // Mostrar portada
+  coverPage.classList.remove('hidden');
+  
+  // Ocultar línea del tiempo
+  timelineContent.classList.remove('show');
+  
+  // Ocultar botón de regreso
+  backButton.classList.remove('show');
+  
+  // Ocultar scroll
+  document.body.style.overflow = 'hidden';
+  
+  // Cerrar modal si está abierto
+  closeModal();
+}
+  
+    // Datos expandidos con información detallada 
+    const data = [
+      {
+        year: 1960,
+        text: "Primeros sistemas de tiempo compartido (CTSS).",
+        title: "Compatible Time-Sharing System (CTSS)",
+        description: "MIT desarrolla el primer sistema operativo que permite múltiples usuarios simultáneos en una sola máquina.",
+        details: "El CTSS fue desarrollado en el MIT usando una IBM 7094. Introdujo conceptos como usuarios múltiples, archivos privados y comandos de sistema.",
+        impact: "Estableció las bases para todos los conceptos modernos de seguridad multiusuario y control de acceso.",
+        image: "https://images.computerhistory.org/timeline/timeline_sw.languages_1961.ctss.jpg",
+        imageCaption: "Fernando Corbato junto a los equipos del CTSS"
+      },
+      {
+        year: 1961,
+        text: "MIT implementa contraseñas en CTSS.",
+        title: "Primeras Contraseñas Digitales",
+        description: "Se implementa el primer sistema de autenticación por contraseñas en un sistema informático.",
+        details: "Las contraseñas se almacenaban en texto plano en archivos del sistema. Cada usuario tenía una cuenta con nombre y contraseña.",
+        impact: "Creó el paradigma de autenticación que se usa hasta hoy, aunque con mejoras significativas en seguridad.",
+        image: "https://www.enter.co/wp-content/uploads/2016/05/Contrase%C3%B1a-1024x768.jpg",
+        imageCaption: "Primer paso en uso de contraseñas"
+      },
+      {
+        year: 1962,
+        text: "Se formalizan modelos de acceso.",
+        title: "Modelos de Control de Acceso",
+        description: "Primeras formalizaciones teóricas sobre quién puede acceder a qué recursos del sistema.",
+        details: "Se establecen matrices de acceso y principios de menor privilegio en sistemas académicos.",
+        impact: "Base teórica para todos los sistemas modernos de permisos y roles de usuario.",
+        image: "https://codigosdeprogramacion.com/cursos/wp-content/uploads/2017/08/roles.jpg",
+        imageCaption: "Primer paso en uso de roles y permisos de usuario"
+      },
+      {
+        year: 1963,
+        text: "Auditoría básica en laboratorios.",
+        title: "Primeros Logs de Sistema",
+        description: "Implementación de registros básicos de actividad del sistema para rastrear uso de recursos.",
+        details: "Logs simples que registraban tiempo de conexión, comandos ejecutados y recursos utilizados.",
+        impact: "Fundamento de la auditoría y forense digital moderna.",
+        image: "https://img.freepik.com/fotos-premium/hombre-que-busca-computadora-portatil-binoculares_488220-27017.jpg",
+        imageCaption: "Primer paso en auditoría digital"
+      },
+      {
+        year: 1964,
+        text: "IBM System/360 impulsa controles de acceso.",
+        title: "System/360 y Seguridad Empresarial",
+        description: "IBM introduce controles de seguridad más sofisticados en sistemas comerciales.",
+        details: "Múltiples niveles de acceso, protección de memoria y aislamiento entre procesos.",
+        impact: "Estableció estándares de seguridad para la computación empresarial.",
+        image: "https://images.computerhistory.org/revonline/images/102635888-03-01.jpg?w=600",
+        imageCaption: "Vistazo al IBM System/360 (colorizado)"
+      },
+      {
+        year: 1965,
+        text: "Se discuten listas de control de acceso (ACL).",
+        title: "Access Control Lists",
+        description: "Desarrollo del concepto de listas que especifican qué usuarios pueden acceder a recursos específicos.",
+        details: "Listas asociadas a archivos y directorios especificando permisos granulares por usuario.",
+        impact: "Modelo fundamental usado en sistemas Unix, Windows y prácticamente todos los OS modernos.",
+        image: "https://cdn-icons-png.flaticon.com/512/10988/10988055.png",
+        imageCaption: "Primer paso en listas de control de accesos"
+      },
+      {
+        year: 1966,
+        text: "Modelos multitenant en universidades.",
+        title: "Sistemas Multi-inquilino",
+        description: "Desarrollo de sistemas que pueden servir múltiples organizaciones de forma aislada.",
+        details: "Partición lógica de recursos computacionales entre diferentes departamentos universitarios.",
+        impact: "Precursor del concepto de virtualización y cloud computing moderno.",
+        image: "https://sistemas.com/termino/wp-content/uploads/LAN.jpg",
+        imageCaption: "Primer paso enfocado a redes locales"
+      },
+      {
+        year: 1967,
+        text: "Conferencias SHARE tratan protección de archivos.",
+        title: "Protección de Archivos",
+        description: "La comunidad SHARE de IBM discute métodos para proteger archivos sensibles.",
+        details: "Cifrado básico de archivos, permisos extendidos y copias de seguridad seguras.",
+        impact: "Estableció prácticas de protección de datos que evolucionaron hacia el DLP moderno.",
+        image: "https://carballar.com/wp-content/uploads/2024/02/internet-historia-portada-890x445-1.jpg",
+        imageCaption: "Equipo de IBM. 1967"
+      },
+      {
+        year: 1968,
+        text: "ARPA impulsa la seguridad en redes.",
+        title: "Seguridad en Redes Tempranas",
+        description: "DARPA comienza a investigar seguridad para las futuras redes de computadoras.",
+        details: "Investigación en autenticación remota, cifrado de comunicaciones y detección de intrusos.",
+        impact: "Sentó las bases para toda la ciberseguridad moderna en redes.",
+        image: "https://cdn.zendalibros.com/wp-content/uploads/2022/11/primera-conexion-de-arpanet.jpg",
+        imageCaption: "IMP de ARPANET"
+      },
+      {
+        year: 1969,
+        text: "ARPANET se conecta por primera vez.",
+        title: "Nacimiento de Internet",
+        description: "Primera conexión exitosa entre UCLA y Stanford Research Institute.",
+        details: "Transmisión del mensaje 'LO' (intento de 'LOGIN') entre dos computadoras remotas.",
+        impact: "Inicio de la era de redes interconectadas y todos los desafíos de seguridad asociados.",
+        image: "https://live.staticflickr.com/8666/16454814597_e8251ee8a9_z.jpg",
+        imageCaption: "Mapa de las redes de ARPANET en 1969"
+      },
+
+      // 1970s
+      {
+        year: 1970,
+        text: "ARPANET en expansión inicial.",
+        title: "Expansión de ARPANET",
+        description: "La red crece conectando más universidades y centros de investigación.",
+        details: "Se conectan MIT, Harvard, BBN y otras instituciones. Desarrollo del protocolo NCP.",
+        impact: "Creación de la primera red de área amplia, exponiendo nuevos vectores de ataque.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/8/85/ARPANET_1970_Map.png",
+        imageCaption: "Mapa de las redes de ARPANET en 1970"
+      },
+      {
+        year: 1971,
+        text: "Creeper (primer worm) y Reaper (primer antivirus).",
+        title: "Primer Malware y Antimalware",
+        description: "Bob Thomas crea Creeper, que se auto-replica por ARPANET, y Ray Tomlinson crea Reaper para eliminarlo.",
+        details: "Creeper mostraba el mensaje 'I'M THE CREEPER. CATCH ME IF YOU CAN!' y se copiaba entre sistemas.",
+        impact: "Demostró la vulnerabilidad de las redes y estableció el paradigma de malware vs antimalware.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/CreeperWorm.jpg/250px-CreeperWorm.jpg",
+        imageCaption: "Mensaje del malware creeper"
+      },
+      {
+        year: 1972,
+        text: "RFCs sobre seguridad en ARPANET.",
+        title: "Primeros Estándares de Seguridad",
+        description: "Publicación de los primeros Request for Comments sobre seguridad de red.",
+        details: "RFC 114 y otros documentos describiendo políticas de uso y consideraciones de seguridad.",
+        impact: "Estableció el proceso de estandarización de seguridad que perdura hasta hoy.",
+        image: "https://www.stackscale.com/wp-content/uploads/2021/05/FTP_file-transfer-protocol-anniversary-Stackscale.jpg",
+        imageCaption: "RFC 114: File Transfer Protocol (FTP)"
+      },
+      {
+        year: 1973,
+        text: "Primeras directrices de seguridad de contraseñas del DoD.",
+        title: "Directrices de Seguridad de Contraseñas",
+        description: "Se publicaron las primeras directrices del Departamento de Defensa de EE.UU. para la seguridad de contraseñas, sentando las bases para la protección de accesos en sistemas informáticos.",
+        details: "Estas directrices establecieron requisitos básicos para la creación y gestión de contraseñas, promoviendo prácticas como el uso de contraseñas únicas y la protección contra accesos no autorizados.",
+        impact: "Fueron un paso fundamental hacia la estandarización de medidas de autenticación, influyendo en la creación de políticas de seguridad en sistemas informáticos gubernamentales y privados.",
+        image: "https://www.auditool.org/images/art_05_04_2024_940.png",
+        imageCaption: "Directrices de seguridad de contraseñas del Departamento de Defensa"
+      },
+      {
+        year: 1974,
+        text: "Primer ataque DoS conocido.",
+        title: "Primer Ataque de Denegación de Servicio (DoS)",
+        description: "Un estudiante de 13 años ejecutó el primer ataque conocido de denegación de servicio (DoS), colapsando terminales del sistema PLATO en la Universidad de Illinois.",
+        details: "El ataque sobrecargó los recursos del sistema PLATO, utilizado para educación, demostrando cómo la saturación de recursos podía interrumpir servicios informáticos.",
+        impact: "Evidenció la vulnerabilidad de los sistemas conectados a ataques de saturación, impulsando el desarrollo de medidas para mitigar este tipo de amenazas.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/b/bb/Plato_ist2_terminal.jpg",
+        imageCaption: "Sistema PLATO de la Universidad de Illinois"
+      },
+      {
+        year: 1975,
+        text: "Discusiones académicas sobre protección de sistemas.",
+        title: "Protección de Sistemas Computacionales",
+        description: "Surgieron discusiones académicas relevantes sobre la necesidad de proteger sistemas computacionales, impulsadas por el aumento en el uso de computadoras personales y redes.",
+        details: "Académicos comenzaron a analizar riesgos asociados al acceso no autorizado y la integridad de datos en sistemas cada vez más accesibles al público.",
+        impact: "Estas discusiones sentaron las bases para el desarrollo de teorías y modelos de seguridad, influyendo en futuras investigaciones y políticas de ciberseguridad.",
+        image: "https://www.udep.edu.pe/wp-content/uploads/sites/49/media/2017/01/Centro-de-Computo.jpg",
+        imageCaption: "Discusiones académicas sobre ciberseguridad en los 70s"
+      },
+      {
+        year: 1976,
+        text: "Diffie-Hellman: intercambio de claves.",
+        title: "Protocolo Diffie-Hellman",
+        description: "Whitfield Diffie y Martin Hellman introdujeron el protocolo de intercambio de claves Diffie-Hellman, un avance crucial en criptografía para establecer claves seguras en canales no seguros.",
+        details: "El protocolo permite a dos partes generar una clave secreta compartida usando matemáticas basadas en logaritmos discretos, sin necesidad de un canal seguro previo.",
+        impact: "Revolucionó la criptografía, permitiendo comunicaciones seguras en redes abiertas y sentando las bases para el comercio electrónico y la seguridad moderna.",
+        image: "https://softwareg.com.au/cdn/shop/articles/Diffie-Hellman_20.jpg?v=1707797895&width=940",
+        imageCaption: "Whitfield Diffie y Martin Hellman, pioneros de la criptografía moderna"
+      },
+      {
+        year: 1977,
+        text: "Adopción del estándar DES.",
+        title: "Estándar de Cifrado de Datos (DES)",
+        description: "El gobierno de EE.UU. adoptó el Estándar de Cifrado de Datos (DES), el primer método de encriptación estandarizado para proteger datos digitales.",
+        details: "DES, basado en un algoritmo simétrico de 56 bits, fue implementado para proteger información sensible en aplicaciones gubernamentales y comerciales.",
+        impact: "Estandarizó el cifrado, facilitando su uso masivo, aunque su clave de 56 bits eventualmente se consideró insuficiente frente a avances computacionales.",
+        image: "https://kinsta.com/es/wp-content/uploads/sites/8/2023/07/what-is-encryption-1024x512.jpg",
+        imageCaption: "Estándar de Cifrado de Datos (DES)"
+      },
+      {
+        year: 1978,
+        text: "RSA: criptografía de clave pública.",
+        title: "Algoritmo RSA",
+        description: "Ron Rivest, Adi Shamir y Leonard Adleman inventaron el algoritmo RSA, fundamental para la seguridad de transacciones digitales y la criptografía de clave pública.",
+        details: "RSA utiliza un par de claves (pública y privada) basadas en la dificultad de factorizar números primos grandes, permitiendo cifrado y firmas digitales.",
+        impact: "Es la base de la seguridad en internet, desde el comercio electrónico hasta las comunicaciones seguras, y sigue siendo relevante en la actualidad.",
+        image: "https://www.fastweb.it/var/storage_feeds/CMS/articoli/4ec/4ecf4c7dede11cc259a6b5efd52f5c2f/640x360.jpg",
+        imageCaption: "Creadores del algoritmo RSA: Rivest, Shamir y Adleman"
+      },
+      {
+        year: 1979,
+        text: "Kevin Mitnick hackea sistema Ark.",
+        title: "Primer Caso Notable de Ciberdelincuencia",
+        description: "Kevin Mitnick, a los 16 años, hackeó el sistema Ark de Digital Equipment Corporation, copiando software y marcando un precedente en casos de ciberdelincuencia.",
+        details: "Mitnick accedió al sistema para obtener software propietario, utilizando técnicas de ingeniería social y explotación de vulnerabilidades.",
+        impact: "Aumentó la conciencia sobre los riesgos de la ciberdelincuencia, impulsando regulaciones y medidas de seguridad más estrictas en sistemas corporativos.",
+        image: "https://www.ulm.edu/news/images/104mitnick.jpg",
+        imageCaption: "Kevin Mitnick, pionero en ciberdelincuencia"
+      },
+      {
+        year: 1980,
+        text: "Directrices de privacidad de la OCDE.",
+        title: "Directrices de Privacidad de la OCDE",
+        description: "La OCDE publicó las Directrices sobre la Protección de la Privacidad y los Flujos Transfronterizos de Datos Personales, estableciendo principios globales para la privacidad digital.",
+        details: "Estas directrices introdujeron principios como el consentimiento informado, la minimización de datos y la responsabilidad de los controladores de datos.",
+        impact: "Sentaron las bases para regulaciones modernas de privacidad, como el GDPR, y promovieron la protección de datos en un contexto global.",
+        image: "https://datospersonales891440236.wordpress.com/wp-content/uploads/2019/02/oecd_small-1140x530-1.jpg",
+        imageCaption: "Directrices de privacidad de la OCDE"
+      },
+      {
+        year: 1981,
+        text: "Experimentos con virus informáticos.",
+        title: "Primeros Experimentos con Virus",
+        description: "Se realizaron experimentos tempranos con virus informáticos, lo que llevó a un mayor enfoque en el desarrollo de defensas para sistemas personales y redes.",
+        details: "Estos experimentos demostraron cómo programas maliciosos podían replicarse y propagarse, afectando la integridad de sistemas informáticos.",
+        impact: "Impulsaron la investigación en antivirus y la necesidad de proteger sistemas personales frente a amenazas emergentes.",
+        image: "https://static.wixstatic.com/media/10ef5c_ea87f24b7518749859b50b8496a8a6d7.jpg/v1/fill/w_203,h_185,al_c,lg_1,q_80,enc_avif,quality_auto/10ef5c_ea87f24b7518749859b50b8496a8a6d7.jpg",
+        imageCaption: "Primeros experimentos con virus informáticos"
+      },
+      {
+        year: 1982,
+        text: "Virus Elk Cloner infecta Apple II.",
+        title: "Virus Elk Cloner",
+        description: "El virus Elk Cloner infectó computadoras Apple II, siendo uno de los primeros en propagarse a través de disquetes, demostrando el potencial de las amenazas digitales.",
+        details: "Creado por Rich Skrenta, el virus se propagaba al copiarse en disquetes y mostraba un poema en la pantalla tras varios arranques.",
+        impact: "Fue uno de los primeros ejemplos de malware en sistemas personales, destacando la necesidad de controles de seguridad en dispositivos de usuario final.",
+        image: "https://www.chaintech.network/blog/wp-content/uploads/2024/04/Elk-cloner.png",
+        imageCaption: "Virus Elk Cloner en Apple II"
+      },
+      {
+        year: 1983,
+        text: "Fred Cohen acuña 'virus informático'.",
+        title: "Definición de Virus Informático",
+        description: "Fred Cohen acuñó el término 'virus informático' y desarrolló el primer virus experimental, formalizando el estudio académico de las amenazas digitales.",
+        details: "Cohen demostró que un programa podía replicarse y propagarse automáticamente, definiendo los virus como programas con capacidad de auto-replicación.",
+        impact: "Formalizó el estudio de malware, impulsando el desarrollo de técnicas de detección y prevención en la academia y la industria.",
+        image: "https://www.informaticogranada.com/wp-content/uploads/2022/06/Virus-informatico.png",
+        imageCaption: "Fred Cohen, creador del término 'virus informático'"
+      },
+      {
+        year: 1984,
+        text: "Chaos Computer Club promueve hacking ético.",
+        title: "Chaos Computer Club",
+        description: "Se fundó el Chaos Computer Club en Alemania, promoviendo el hacking ético y la conciencia sobre vulnerabilidades en sistemas informáticos.",
+        details: "El grupo se enfocó en explorar vulnerabilidades de forma responsable, organizando conferencias y publicando hallazgos para mejorar la seguridad.",
+        impact: "Pionero en el movimiento de hacking ético, inspiró la creación de comunidades similares y fomentó la colaboración en ciberseguridad.",
+        image: "https://proyectoidis.org/wp-content/uploads/1981/09/35YC3_v0.9.jpg",
+        imageCaption: "Chaos Computer Club, pioneros del hacking ético"
+      },
+      {
+        year: 1985,
+        text: "Publicación del Orange Book.",
+        title: "Orange Book del DoD",
+        description: "El Departamento de Defensa de EE.UU. publicó el 'Orange Book', estableciendo criterios para evaluar la seguridad de software comercial.",
+        details: "Oficialmente conocido como TCSEC, definió niveles de seguridad (D, C1, C2, B1, B2, B3, A1) para sistemas informáticos comerciales y gubernamentales.",
+        impact: "Estandarizó la evaluación de seguridad de software, influyendo en el desarrollo de sistemas seguros y en estándares posteriores como Common Criteria.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/4/4f/Orange-book-small.PNG",
+        imageCaption: "Orange Book del Departamento de Defensa"
+      },
+      {
+        year: 1986,
+        text: "Ley de Fraude y Abuso Informático (CFAA).",
+        title: "Ley de Fraude y Abuso Informático",
+        description: "Se promulgó en Estados Unidos la Ley de Fraude y Abuso Informático (CFAA), criminalizando el acceso no autorizado a sistemas y estableciendo un marco legal contra el ciberdelito.",
+        details: "La ley penaliza el acceso no autorizado, la modificación de datos y la denegación de servicio en sistemas con interés federal, como bancos y redes gubernamentales.",
+        impact: "Fue un hito en la legislación de ciberseguridad, proporcionando un marco legal para perseguir delitos informáticos y sentando precedentes globales.",
+        image: "https://leppardlaw.com/wp-content/uploads/LL-Image-Interpreting-Exceeds-Authorized-Access-in-CFAA-Prosecutions-Under-US-Federal-Law-FE.webp",
+        imageCaption: "Ley de Fraude y Abuso Informático (CFAA)"
+      },
+      {
+        year: 1984,
+        text: "DNS aparece sin seguridad.",
+        title: "Domain Name System",
+        description: "Paul Mockapetris introduce DNS para resolver nombres de dominio a direcciones IP.",
+        details: "Sistema distribuido y jerárquico que reemplaza hosts.txt, pero sin mecanismos de seguridad.",
+        impact: "Infraestructura crítica de Internet, pero su falta de seguridad original causó problemas durante décadas.",
+        image: "https://leppardlaw.com/wp-content/uploads/LL-Image-State-vs.-Federal-Computer-Crime-Laws-FE.webp",
+        imageCaption: "Ley federal en Estados Unidos"
+      },
+      {
+        year: 1985,
+        text: "Kerberos y certificados X.509.",
+        title: "Kerberos y PKI",
+        description: "MIT desarrolla Kerberos; ITU-T publica estándar X.509 para certificados digitales.",
+        details: "Kerberos usa criptografía simétrica para SSO; X.509 define formato para certificados de clave pública.",
+        impact: "Fundamentos de autenticación empresarial moderna y infraestructura de clave pública.",
+        image: "https://leppardlaw.com/wp-content/uploads/LL-Image-State-vs.-Federal-Computer-Crime-Laws-FE.webp",
+        imageCaption: "Ley federal en Estados Unidos"
+      },
+      {
+        year: 1986,
+        text: "Ley de Fraude y Abuso Informático (CFAA)",
+        title: "Ley de Fraude y Abuso Informático (CFAA)",
+        description: "Se promulgó en Estados Unidos la Ley de Fraude y Abuso Informático (CFAA) para abordar la piratería y delitos informáticos.",
+        details: "Penaliza acceso no autorizado a sistemas, modificación de datos y denegación de servicio.",
+        impact: "La ley se aplica a computadoras y redes que tengan un interés federal, como aquellas de instituciones financieras o que afecten el comercio interestatal.",
+        image: "https://leppardlaw.com/wp-content/uploads/LL-Image-State-vs.-Federal-Computer-Crime-Laws-FE.webp",
+        imageCaption: "Ley federal en Estados Unidos"
+        
+      },
+      {
+        year: 1987,
+        text: "Gusano Christmas Tree",
+        title: "Gusano Christmas Tree",
+        description: "Se propagó rápidamente en sistemas operativos VM/CMS-9.",
+        details: "Se realizó en el lenguaje de programación  REXX, dibujó un árbol de navidad rudimentario como gráfico de texto y luego se envió a cada entrada en el archivo de contactos de correo electrónico.",
+        impact: "Se extendió a la Red Europea de Investigación Académica (EARN), BITNET y la VNET mundial de IBM.",
+        image: "https://sensorstechforum.com/wp-content/uploads/2015/11/christmas-exec-christmas-tree-worm.jpg",
+        imageCaption: "Ejemplo del gusano Christmas Tree"
+      },
+      {
+        year: 1988,
+        text: "Lanzamiento del gusano Morris",
+        title: "Lanzamiento del gusano Morris",
+        description: "Robert Morris libera un gusano que infecta aproximadamente el 10% de Internet.",
+        details: "Se convirtió en el primer malware que se distribuyó a través de Internet causando disrupciones masivas.",
+        impact: "Demostró la fragilidad de Internet y creó el modelo de respuesta coordinada a incidentes.",
+        image: "https://s3.amazonaws.com/s3.timetoast.com/public/uploads/photo/10760050/image/555f889fa4b0350b7165377b66570fd6",
+        imageCaption: "Gusano Morris"
+      },
+      {
+        year: 1989,
+        text: "Primer ransomware, PC Cyborg Trojan",
+        title: "Primer ransomware, PC Cyborg Trojan",
+        description: "",
+        details: "Diversas personas de todo el mundo recibieron por correo (postal) un disquete supuestamente enviado por la OMS (Organización Mundial de la Salud) que contenía un software capaz de predecir el riesgo de desarrollar SIDA. Estos disquetes, aparentemente inofensivos, escondían un código malicioso que se activaba después de que el usuario reiniciara su computadora 90 veces (para ello reemplazaban el archivo autoexec.bat). Al llegar al reinicio número 90, el programa ocultaba directorios y cifraba los nombres de los archivos del disco C:, dejando al usuario sin acceso a su información, y mostrando únicamente un mensaje desconcertante que le advertía de su equipo había sido bloqueado... y de que tendría que realizar un pago para revertir la situación.",
+        impact: "Demostró que el malware podía usarse para extorsionar directamente a los usuarios mediante la encriptación de datos importantes, una idea novedosa para la época. Además, evidenció vulnerabilidades en los sistemas y la necesidad de mejores prácticas de protección y respaldo de datos.",
+        image: "https://tse1.mm.bing.net/th/id/OIP.tQIuxafAO-BS5wrd5DtNwgHaEo?rs=1&pid=ImgDetMain&o=7&rm=3",
+        imageCaption: "Ransomware, PC Cyborg"
+      },
+
+      // 1990s
+      {
+        year: 1990,
+        text: "Nuevos tipos de ataque (Phishing y DDoS )",
+        title: "Phishing y ataques de denegación de servicio distribuido (DDoS) ",
+        description: "Un ataque de denegación de servicio distribuido (DDoS) inunda un recurso en línea, como un sitio web o un servicio en la nube, con solicitudes de conexión fraudulentas u otro tráfico malicioso.",
+        details: "Los primeros ataques DDoS se basaban en técnicas simples como inundaciones básicas de tráfico repetido desde un solo host hacia un objetivo para ralentizar o interrumpir su funcionamiento.",
+        impact: "Generó la necesidad inicial de mecanismos básicos para mitigar interrupciones, desarrollar mejores configuraciones de red y promover la investigación en defensa contra estas amenazas.",
+        image: "https://tse2.mm.bing.net/th/id/OIP.aapIt6h6rX4nn-aM00-plgHaE7?rs=1&pid=ImgDetMain&o=7&rm=3",
+        imageCaption: "Denegación de servicio distribuido (DDoS)"
+      },
+      {
+        year: 1991,
+        text: "Fundación de la conferencia RSA",
+        title: "Fundación de la conferencia RSA",
+        description: "Evento clave en criptografía y seguridad informática",
+        details: "El evento se celebró como una pequeña conferencia de criptografía. El nombre de la conferencia (RSA) hace referencia a una tecnología de cifrado de clave pública desarrollada por RSA Data Security, Inc. La primera edición tuvo sólo un panel llamado “DES y DSS: estándares de elección”, el cual se centró en las razones por las que los asistentes no debían adoptar DSS, un estándar que tenía el potencial de desafiar el estatus de RSA Data Security como líder del mercado de las firmas digitales. ",
+        impact: "Marcó el inicio de un foro profesional y técnico que reunió a expertos, investigadores y líderes de la industria para debatir y difundir avances en ciberseguridad.",
+        image: "https://toppodcast.com/wp-content/uploads/2021/01/5083117-600x600bb.jpg",
+        imageCaption: "Conferencia RSA"
+      },
+      {
+        year: 1992,
+        text: "Virus michelangelo",
+        title: "Primera aparición del virus michelangelo",
+        description: "El virus Michelangelo afectaba a los equipos del sistema DOS y se transmitía a través de diskettes donde el virus quedaba latente hasta la llegada del 6 de marzo.",
+        details: "Cuando llegaba la temida fecha, al poner en funcionamiento una computadora infectada, el payload salía de su estado de reposo y sobrescribía todos los datos del disco rígido con caracteres aleatorios, haciendo que la recuperación de la información sea casi imposible.",
+        impact: "Marcó un catalizador para la industria de la ciberseguridad, impulsando la creación y mejora rápida de software antivirus y promoviendo una cultura de prevención y mitigación ante el malware.",
+        image: "https://es.digitaltrends.com/wp-content/uploads/2021/03/24-virus-michel.jpg?p=1",
+        imageCaption: "Virus michelangelo"
+      },
+      {
+        year: 1993,
+        text: "Virus leproso",
+        title: "Virus leproso",
+        description: "J.P.: creo el virus leproso, aparecía con las frase: felicidades, su máquina esta infectada por el virus leproso",
+        details: " Este virus infectaba archivos ejecutables (.COM y .EXE) y se activaba específicamente el día 13 de los meses impares, lo que generaba temor y precaución especiales alrededor de esas fechas, debido a que podía causar daños o alteraciones en los sistemas afectados. ",
+        impact: "Aunque el daño directo no fue masivo, el virus Leproso contribuyó a aumentar la conciencia sobre la importancia de la seguridad informática, mostrando que incluso virus con patrones de activación específicos podían provocar interrupciones y pérdidas.",
+        image: "https://tse4.mm.bing.net/th/id/OIP.8wquK2sdtEy9KIwEp_V7JwHaE8?rs=1&pid=ImgDetMain&o=7&rm=3",
+        imageCaption: "Virus leproso"
+      },
+      {
+        year: 1994,
+        text: "Primer gran cibercrimen",
+        title: "Ataque de Vladimir Levin a Citibank",
+        description: "A diferencia de los atracos bancarios convencionales, este método no involucraba armas ni violencia física, sino la manipulación digital de fondos a través de accesos remotos no autorizados.",
+        details: "Levin, un ingeniero de software ruso, logró infiltrarse en los sistemas de Citibank desde su apartamento en San Petersburgo y manipuló las cuentas bancarias electrónicas para transferir ilegalmente aproximadamente 10 millones de dólares a varias cuentas alrededor del mundo.",
+        impact: "Fomentó una transformación en las políticas y tecnologías de seguridad informática, impulsando la implementación de controles de acceso más estrictos, la mejora de sistemas de autenticación, la vigilancia y monitoreo continuo de las transacciones electrónicas, y la colaboración internacional para la prevención y persecución del ciberdelito.",
+        image: "https://s3.amazonaws.com/s3.timetoast.com/public/uploads/photo/14239961/image/c7cf650b5395c5fafe6857b18f16a970",
+        imageCaption: "Primer gran cibercrimen"
+      },
+      {
+        year: 1995,
+        text: "Protocolo Secure Sockets Layer (SSL) ",
+        title: "Protocolo Secure Sockets Layer (SSL)",
+        description: "Permite el cifrado de datos para las transacciones en línea.",
+        details: "El protocolo SSL proporcionó confidencialidad, autenticación e integridad de los datos transmitidos entre un navegador web y un servidor, lo que permitió proteger información sensible, como contraseñas, datos personales y números de tarjetas de crédito, frente a interceptaciones o manipulaciones maliciosas.",
+        impact: "Su introducción marcó un cambio radical al permitir transacciones seguras en la web, fomentando la confianza en el comercio electrónico y en la comunicación online. Además, SSL estableció las bases para la creación de infraestructuras de clave pública (PKI) y certificados digitales, esenciales para validar la identidad de sitios web y evitar fraudes mediante sitios falsos.",
+        image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZWTK1uqCqpLsEVC842EeQwQftMRdDgxAgO44iat9lS2_x1-EyJhALhHwb8j41awnL5OY7IiLbcCf5YGQP-vwWb7UCkCjq6VBflSbRymY3T96PT8pWJ6NCCk3sumLi0SjE-fEcMgHkYZXdh9Hu2TITVYXxjq060ivsaUqC4I8KBHMdMSxW6dfBe6Dt/s1600/SSL.png",
+        imageCaption: "Secure Sockets Layer (SSL)"
+      },
+      {
+        year: 1996,
+        text: "NIST lanzó FedCIRC",
+        title: "NIST lanzó FedCIRC",
+        description: "El NIST lanzó la Capacidad Federal de Respuesta a Incidentes Informáticos, que ofrecía a las agencias federales servicios de respuesta a incidentes y otras capacidades de ciberseguridad",
+        details: "Proporciona una infraestructura de respuesta a incidentes de ciberseguridad para las agencias federales. Además comparte información y resuelve problemas.",
+        impact: "Fortaleció la capacidad del gobierno de los EE. UU. para afrontar y responder a incidentes de seguridad informática de manera más rápida y efectiva, mejorando la colaboración interinstitucional y compartiendo información crítica sobre amenazas. Además, estableció un modelo para la creación posterior de centros de respuesta a incidentes en organizaciones y gobiernos de todo el mundo, convirtiéndose en un referente en ciberseguridad.",
+        image: "https://csrc.nist.rip/topics/incidentNIST/FedCIRC-sm.jpg",
+        imageCaption: "FedCIRC"
+      },
+      {
+        year: 1997,
+        text: "Primer macro virus Lavrox",
+        title: "Primer macro virus Lavrox",
+        description: "Primer macro virus que infectaba las hojas de cálculo MS-Excel",
+        details: "Este tipo de virus se aprovechaba del lenguaje de programación Visual Basic para Aplicaciones (VBA) integrado en Excel, permitiendo al virus autopropagarse dentro de documentos y hojas de cálculo infectadas, facilitando su difusión especialmente a través de intercambios de archivos y redes.",
+        impact: " Su aparición evidenció que las aplicaciones de productividad de oficina podían ser vectores importantes para la propagación de malware, lo que llevó a aumentar la preocupación por la seguridad en entornos corporativos y personales.",
+        image: "https://signal.avg.com/hs-fs/hubfs/Blog_Content/Avg/Signal/AVG%20Signal%20Images/What%20is%20a%20macro%20virus%20and%20how%20to%20remove%20it%20(Signal)/Signal-Macro-virus.png?width=3960&name=Signal-Macro-virus.png",
+        imageCaption: "Macro virus Lavrox"
+      },
+      {
+        year: 1998,
+        text: "Guía de capacitación en seguridad informática: SP 800-16.",
+        title: "Guía de capacitación en seguridad informática: SP 800-16.",
+        description: "SP 800-16 definió una metodología que las agencias federales y otras organizaciones podrían usar para desarrollar material de capacitación en seguridad informática.",
+        details: "Estableció estándares y directrices para la formación y concientización en seguridad dentro de las organizaciones.",
+        impact: " Este documento proporcionó un marco estructurado para diseñar, implementar y evaluar programas de capacitación en seguridad de la información, apuntando a mejorar la conciencia de los empleados sobre riesgos, políticas y prácticas seguras.",
+        image: "https://csrc.nist.gov/getmedia/33c2997a-9a44-4260-9bcf-4f0061e45b44/sp800-16-graphic?width=605&height=607&ext=.jpg",
+        imageCaption: "Guía de capacitación en seguridad informática: SP 800-16."
+      },
+      {
+        year: 1999,
+        text: "Kit de herramientas de categorización de ataques de Internet (I-CAT). ",
+        title: "Kit de herramientas de categorización de ataques de Internet (I-CAT).",
+        description: "Proporciona a los profesionales una herramienta estructurada para identificar, clasificar y entender las diversas formas de ataques cibernéticos",
+        details: " I-CAT facilitó la recopilación rápida de información sobre ataques y vulnerabilidades existentes en Internet, mejorando la capacidad para desarrollar estrategias de defensa y mitigación efectivas.",
+        impact: "Ayudó a estandarizar la categorización de ataques, lo que permitió una mejor comunicación y colaboración entre equipos de seguridad, investigadores y organizaciones. Esto contribuyó a mejorar la capacidad de respuesta ante incidentes y fortaleció las bases para la educación y formación en ciberseguridad. ",
+        image: "https://csrc.nist.gov/getmedia/6685e9ff-ab7e-4129-b1b9-f7c9fdd9ce5c/I-CAT_logo.png?width=500&height=145&ext=.png",
+        imageCaption: "I-CAT"
+      },
+
+      {
+        year: 2000,
+        text: "Virus ILOVEYOU: se propaga vía email, causa pérdidas millonarias.",
+        title: "Virus ILOVEYOU",
+        description: "Gusano de correo electrónico que se propaga vía email con archivo adjunto, causando pérdidas económicas millonarias a nivel mundial.",
+        details: "Se propaga mediante emails con el asunto 'ILOVEYOU' y un archivo adjunto VBScript que se auto-replica enviándose a todos los contactos de la libreta de direcciones. También sobrescribe archivos del sistema y roba contraseñas.",
+        impact: "Causó daños estimados en $10 billones de dólares. Incrementó el uso de ataques por scripts maliciosos en páginas web y promovió las primeras copias de seguridad automatizadas como medida de protección.",
+        image: "https://blog.avast.com/hubfs/avast-blog/I-love-you.jpg",
+        imageCaption: "Virus ILOVEYOU"
+      },
+      {
+        year: 2001,
+        text: "Gusanos Code Red y Nimda infectan servidores IIS.",
+        title: "Gusanos Code Red y Nimda",
+        description: "Gusanos Code Red y Nimda infectan servidores IIS y redes corporativas causando disrupciones masivas.",
+        details: "Code Red explota vulnerabilidad en IIS para desfigurar sitios web y lanzar ataques DDoS. Nimda se propaga por múltiples vectores: email, recursos compartidos de red, sitios web infectados y vulnerabilidades de IIS.",
+        impact: "Causaron millones de dólares en daños. Incrementaron el uso de firewalls personales en sistemas Windows y marcaron el inicio de los primeros ataques DDoS a gran escala.",
+        image: "https://carballar.com/wp-content/uploads/2020/11/gusano-informatico-890x445-1.jpg",
+        imageCaption: "Gusanos Code Red y Nimda"
+      },
+      {
+        year: 2002,
+        text: "Evolución de DDoS, mayor adopción de IDS.",
+        title: "Evolución de Ataques DDoS",
+        description: "Evolución significativa de los ataques DDoS, afectando bancos y empresas de telecomunicaciones a gran escala.",
+        details: "Los ataques DDoS evolucionan en sofisticación y escala, dirigiéndose específicamente a instituciones financieras y proveedores de servicios críticos. Se observa mayor coordinación y uso de botnets primitivas.",
+        impact: "Impulsó la mayor adopción de sistemas de detección de intrusos (IDS) y el crecimiento de la conciencia sobre seguridad de red y protocolos seguros como SSL en el ámbito corporativo.",
+        image: "https://www.incibe.es/sites/default/files/actualidad/blog/ddos.jpg",
+        imageCaption: "Ataques DDoS evolucionados"
+      },
+      {
+        year: 2003,
+        text: "Gusano Blaster y Microsoft lanza Patch Tuesday.",
+        title: "Gusano Blaster y Patch Tuesday",
+        description: "Gusano Blaster explota vulnerabilidad RPC en Windows XP/2000. Microsoft lanza el programa Patch Tuesday para actualización mensual de seguridad.",
+        details: "Blaster (también conocido como MSBlast) explota vulnerabilidad en el servicio RPC de Windows, causando reinicios automáticos. Como respuesta, Microsoft establece Patch Tuesday, un ciclo mensual de actualizaciones de seguridad el segundo martes de cada mes.",
+        impact: "Estableció la importancia de la gestión de parches sistemática. También marcó el aumento de ataques dirigidos a vulnerabilidades de Internet Explorer y Outlook, cambiando el panorama de seguridad empresarial.",
+        image: "https://www.pandasecurity.com/es/mediacenter/src/uploads/2013/11/virus_blaster.jpg",
+        imageCaption: "Gusano Blaster"
+      },
+      {
+        year: 2004,
+        text: "Gusano Sasser ataca PCs mediante vulnerabilidades LSASS.",
+        title: "Gusano Sasser",
+        description: "Gusano Sasser ataca PCs mediante vulnerabilidades de Windows LSASS, causando disrupciones masivas en sistemas empresariales.",
+        details: "Sasser explota vulnerabilidad en el servicio LSASS (Local Security Authority Subsystem Service) de Windows XP y 2000, propagándose automáticamente por la red sin intervención del usuario. No requiere email ni archivos adjuntos.",
+        impact: "Aumentó significativamente el phishing mediante correo electrónico y páginas falsas. Se popularizó el concepto de seguridad multicapa combinando firewall, antivirus y sistemas de detección de intrusos (IDS).",
+        image: "https://www.especialistashosting.com/blog/wp-content/uploads/2016/12/061216.png",
+        imageCaption: "Gusano Sasser"
+      },
+      {
+         year: 2005,
+        text: "Primeros troyanos bancarios masivos: Zeus.",
+        title: "Troyanos Bancarios - Zeus",
+        description: "Aparecen los primeros troyanos bancarios masivos como Zeus, que roba credenciales financieras de forma automatizada.",
+        details: "Zeus es un troyano sofisticado que utiliza técnicas de keylogging y web injection para robar credenciales bancarias. Se propaga mediante email spam y exploit kits, estableciendo botnets para operaciones fraudulentas a gran escala.",
+        impact: "Las botnets comenzaron a usarse sistemáticamente para spam, ataques DDoS y fraudes financieros. Surgieron las primeras herramientas corporativas de gestión de vulnerabilidades como respuesta a esta amenaza creciente.",
+        image: "https://www.eset.com/fileadmin/ESET/INT/Pages/Features_pages/trojan-horse.png",
+        imageCaption: "Troyano Zeus"
+      },
+      {
+        year: 2006,
+        text: "Rootkits sofisticados y ataques a sistemas de pago.",
+        title: "Rootkits Sofisticados",
+        description: "Aparición de rootkits más sofisticados que ocultan malware del sistema operativo y primeros ataques a tarjetas inteligentes.",
+        details: "Los rootkits evolucionan para operar a nivel del kernel, siendo prácticamente indetectables por antivirus tradicionales. Paralelamente, aparecen los primeros ataques dirigidos a tarjetas inteligentes y sistemas de pago electrónico.",
+        impact: "Creció significativamente la preocupación por robo de identidad y protección de datos personales. Se impulsó el desarrollo de tecnologías de detección más avanzadas y controles de seguridad en sistemas de pago.",
+        image: "https://www.ceupe.com/images/easyblog_articles/4154/b2ap3_amp_rootkit.png ",
+        imageCaption: "Rootkits sofisticados"
+      },
+      {
+        year: 2007,
+        text: "Expansión de botnets globales (Storm Worm).",
+        title: "Botnets Globales - Storm Worm",
+        description: "Expansión masiva de botnets globales como Storm Worm que afectan millones de PCs a nivel mundial.",
+        details: "Storm Worm utiliza técnicas de fast-flux y redes P2P para crear una botnet descentralizada y resistente. Se propaga mediante email spam con temas de actualidad y establece una red de millones de computadoras infectadas.",
+        impact: "Se empezaron a aplicar regulaciones más estrictas de seguridad informática y privacidad. Inició el desarrollo formal de seguridad en redes inalámbricas corporativas, especialmente la adopción masiva de WPA2.",
+        image: "https://saynet.com.mx/wp-content/uploads/2020/11/botnet.png",
+        imageCaption: "Storm Worm Botnet"
+      },
+      {
+        year: 2008,
+        text: "Gusano Conficker infecta millones de PCs.",
+        title: "Gusano Conficker",
+        description: "Gusano Conficker infecta millones de PCs mediante vulnerabilidad de Windows, causando preocupación global.",
+        details: "Conficker explota vulnerabilidad MS08-067 en el servicio Server de Windows, propagándose por redes corporativas y domésticas. Crea una botnet masiva y se actualiza automáticamente desde servidores de comando y control.",
+        impact: "Marcó ataques dirigidos emergentes a redes sociales como Facebook y MySpace. Impulsó mayor atención corporativa al control de acceso y autenticación de usuarios, estableciendo nuevos estándares de seguridad.",
+        image: "https://beceneslp.edu.mx/pagina/sites/default/files/styles/imagen-noticia/public/FQJopPywm6aG.jpg?itok=KdHKNi7T",
+        imageCaption: "Gusano Conficker"
+      },
+      {
+        year: 2009,
+        text: "Primeros malware para smartphones y riesgo en la nube.",
+        title: "Malware Móvil y Seguridad en la Nube",
+        description: "Aparecen los primeros malware específicos para smartphones y dispositivos móviles, junto con crecientes riesgos de seguridad en servicios de nube.",
+        details: "Con la popularización de smartphones (iPhone, Android), emerge malware específico para estos dispositivos. Paralelamente, la adopción de servicios en la nube introduce nuevos vectores de ataque y desafíos de seguridad para datos corporativos.",
+        impact: "Creció significativamente el riesgo de seguridad en la nube y servicios web. Se promovió la mayor adopción de cifrado de datos en corporaciones y comercio electrónico como medida de protección estándar.",
+        image: "https://web-assets.esetstatic.com/tn/-x700/wls/2022/05/malware-android-dangerous-common.jpg",
+        imageCaption: "Malware móvil"
+      },
+
+      // 2010s (solo 2010-2012)
+      {
+        year: 2010,
+        text: "Stuxnet.",
+        title: "Stuxnet Worm",
+        description: "Primer malware conocido diseñado específicamente para atacar sistemas de control industrial.",
+        details: "Targeting centrifugadoras iranies de enriquecimiento de uranio usando 4 zero-days.",
+        impact: "Inicia era de guerra cibernética y demuestra vulnerabilidad de infraestructura crítica.",
+        image: "https://www.ikusi.com/wp-content/uploads/2025/07/ikusi_ikusi_image_873-e1671548333730.jpg",
+        imageCaption: "Ley federal en Estados Unidos"
+      },
+      {
+        year: 2011,
+        text: "Sony PlayStation Network hackeado, 77 millones de usuarios afectados.",
+        title: "Hack a Sony PlayStation Network",
+        description: "Hackers atacan Sony PlayStation Network, exponiendo datos de 77 millones de usuarios. Grupos como Anonymous y LulzSec intensifican el hacktivismo.",
+        details: "El ataque a PlayStation Network compromete información personal, incluyendo nombres, direcciones, emails, contraseñas y posiblemente datos de tarjetas de crédito. Paralelamente, Anonymous y LulzSec realizan ataques de hacktivismo filtrando información confidencial de empresas y gobiernos.",
+        impact: "Marcó el inicio de la implementación masiva de autenticación de dos factores (2FA) como medida de seguridad estándar en plataformas digitales y servicios corporativos.",
+        image: "https://gmedia.playstation.com/is/image/SIEPDC/ps-network-keyart-01-en-01feb23?$facebook$",
+        imageCaption: "Sony PlayStation Network hack"
+      },
+      {
+        year: 2012,
+        text: "Nuevas versiones de TLS corrigen vulnerabilidades y añaden cifrados modernos.",
+        title: "TLS 1.1/1.2 adoptados",
+        description: "Grandes filtraciones en Yahoo y LinkedIn comprometen contraseñas de millones de cuentas. Se consolida la ciberseguridad como tema estratégico global.",
+        details: "TLS 1.2 introduce mejoras como cifrados AEAD y funciones hash más seguras, reemplazando gradualmente a SSL y versiones anteriores de TLS. Su adopción fue clave para proteger las comunicaciones web frente a ataques como BEAST y CRIME.",
+        impact: "TLS 1.2 se convirtió en el estándar dominante, elevando la seguridad de las conexiones HTTPS y sentando las bases para la transición a TLS 1.3. Su despliegue masivo ayudó a reducir ataques de intermediario y vulnerabilidades en la web.",
+        image: "https://makitic.com/wp-content/uploads/sage-actualiacion-seguridad-protocolo-TLS-1.2.png",
+        imageCaption: "Llegada de TLS 1.2"
+      },
+      {
+        year: 2013,
+        text: "Filtraciones de Snowden.",
+        title: "Snowden Revelations",
+        description: "Edward Snowden revela programas masivos de vigilancia de NSA.",
+        details: "Las filtraciones expusieron la existencia de programas como PRISM y XKeyscore, mostrando la magnitud de la vigilancia estatal sobre comunicaciones globales, incluso de ciudadanos y empresas fuera de EE.UU.",
+        impact: "Impulsó la adopción de cifrado end-to-end, el desarrollo de herramientas de privacidad y una mayor conciencia pública sobre la protección de datos. También motivó reformas legales y técnicas en la industria tecnológica.",
+        image: "https://www.criptonoticias.com/wp-content/uploads/2020/09/NSA-Edward-Snowden-datos.jpg",
+        imageCaption: "Edward Snowden: El denunciante detrás de las revelaciones de vigilancia de la NSA"
+      },
+      {
+        year: 2014,
+        text: "Heartbleed.",
+        title: "Heartbleed Vulnerability",
+        description: "Vulnerabilidad crítica en OpenSSL que expone memoria privada de servidores.",
+        details: "Heartbleed (CVE-2014-0160) permitía a atacantes leer fragmentos de memoria de servidores, incluyendo claves privadas y datos sensibles, afectando a millones de sitios web y servicios.",
+        impact: "Demostró el riesgo de depender de software open source sin auditoría suficiente. Aceleró la inversión en pruebas de seguridad, bug bounties y la revisión de librerías críticas[.",
+        image: "https://ismg-cdn.nyc3.cdn.digitaloceanspaces.com/articles/heartbleed-alert-vulnerability-persists-showcase_image-3-a-7823.jpg",
+        imageCaption: "Heartbleed Bug el agujero de seguridad que sacude Internet"
+      },
+      {
+        year: 2015,
+        text: "Diseño de TLS 1.3.",
+        title: "TLS 1.3 Development",
+        description: "IETF inicia el desarrollo de TLS 1.3 para simplificar y fortalecer el protocolo.",
+        details: "TLS 1.3 elimina algoritmos inseguros, reduce el número de rondas de handshake y habilita forward secrecy por defecto, mejorando tanto la seguridad como el rendimiento de las conexiones cifradas.",
+        impact: "Cuando se adopta en 2018, TLS 1.3 ofrece comunicaciones más rápidas y seguras, y se convierte en el nuevo estándar recomendado para la web.",
+        image: "https://kinsta.com/es/wp-content/uploads/sites/8/2018/06/tls-1.3.png",
+        imageCaption: "TLS 1.3: Más rápido, más seguro"
+      },
+      {
+        year: 2016,
+        text: "Botnet Mirai.",
+        title: "Mirai Botnet",
+        description: "Botnet de dispositivos IoT causa ataques DDoS masivos.",
+        details: "Mirai infectó miles de cámaras IP, routers y otros dispositivos IoT con contraseñas por defecto, usándolos para lanzar ataques DDoS que afectaron servicios globales como Dyn, Twitter y Netflix.",
+        impact: "Expuso la inseguridad generalizada de IoT y motivó regulaciones y mejores prácticas para fabricantes y usuarios de dispositivos conectados.",
+        image: "https://www.avast.com/hs-fs/hubfs/New_Avast_Academy/what_is_mirai_academy/img-02.png?width=1320&name=img-02.png",
+        imageCaption: "Ataques DDos de la botnet Mirai"
+      },
+      {
+        year: 2017,
+        text: "WannaCry y NotPetya.",
+        title: "Ransomware Global",
+        description: "Ransomware global afecta hospitales, empresas y gobiernos.",
+        details: "WannaCry y NotPetya explotaron vulnerabilidades de Windows (EternalBlue), cifrando datos y causando daños económicos masivos. WannaCry afectó especialmente a hospitales y servicios críticos.",
+        impact: "Demostró el impacto devastador del ransomware y la importancia de los parches de seguridad y respaldos. Impulsó la adopción de estrategias de ciberresiliencia.",
+        image: "https://www.avast.com/hs-fs/hubfs/New_Avast_Academy/What%20is%20EternalBlue/EternalBlue-2.png?width=660&name=EternalBlue-2.png",
+        imageCaption: "La NSA descubrió una vulnerabilidad de seguridad de Windows y creó el exploit EternalBlue. Posteriormente, el grupo de piratas informáticos Shadow Brokers lo robó y lo filtró."
+      },
+      {
+        year: 2018,
+        text: "GDPR entra en vigor.",
+        title: "General Data Protection Regulation",
+        description: "Regulación europea establece derechos de privacidad y multas severas.",
+        details: "El Reglamento General de Protección de Datos (GDPR) exige consentimiento explícito, derecho al olvido y notificación de brechas en 72 horas, aplicando a cualquier empresa que trate datos de ciudadanos europeos.",
+        impact: "Elevó los estándares globales de privacidad y protección de datos, obligando a empresas de todo el mundo a mejorar sus prácticas de seguridad y transparencia.",
+        image: "https://images.theconversation.com/files/218904/original/file-20180514-100697-ig8lqn.jpg?ixlib=rb-4.1.0&q=45&auto=format&w=1356&h=668&fit=crop",
+        imageCaption: "Significado de las siglas GDPR"
+      },
+      {
+        year: 2019,
+        text: "Zero Trust gana fuerza.",
+        title: "Zero Trust Architecture",
+        description: "El modelo Zero Trust redefine la arquitectura de seguridad empresarial.",
+        details: "Zero Trust, popularizado por Google BeyondCorp, establece que no se debe confiar en ningún usuario o dispositivo por defecto, independientemente de su ubicación en la red.",
+        impact: "Transforma la seguridad empresarial, alejándose del modelo de perímetro y promoviendo la verificación continua y el acceso mínimo necesario.",
+        image: "https://www.strongdm.com/hubfs/zero-trust.jpeg",
+        imageCaption: "Arquitectura de Zero Trust"
+      },
+      // 2020s
+      {
+        year: 2020,
+        text: "Ataque a SolarWinds.",
+        title: "SolarWinds Supply Chain Attack",
+        description: "Ataque sofisticado compromete actualizaciones de software y afecta a miles de organizaciones.",
+        details: "El grupo APT29 (Cozy Bear) infiltró la cadena de suministro de SolarWinds, distribuyendo malware a través de actualizaciones legítimas y accediendo a redes de empresas y gobiernos.",
+        impact: "Evidenció el riesgo crítico de los ataques a la cadena de suministro y la necesidad de validar y monitorear el software de terceros.",
+        image: "https://www.cyberark.com/wp-content/uploads/2021/02/SolarWinds-Attack-Chain.png",
+        imageCaption: "La anatomía de la cadena de ataque de Solarwinds"
+      },
+      {
+        year: 2021,
+        text: "Colonial Pipeline.",
+        title: "Colonial Pipeline Ransomware",
+        description: "Ransomware cierra el oleoducto más grande de EE.UU.",
+        details: "El ataque de DarkSide paralizó el suministro de combustible en la costa este de EE.UU. durante varios días, forzando el pago de un rescate millonario.",
+        impact: "Demostró la vulnerabilidad de infraestructuras críticas y motivó nuevas regulaciones y controles en sistemas industriales (OT/ICS).",
+        image: "https://nsarchive.gwu.edu/sites/default/files/styles/wide/public/thumbnails/image/collage_6.jpg?itok=lJ5qXlH4",
+        imageCaption: "Ruta de ataque de ransomware de tuberías coloniales"
+      },
+      {
+        year: 2022,
+        text: "Ataques a Okta/GitHub.",
+        title: "Identity Provider Attacks",
+        description: "Ataques a proveedores de identidad afectan a miles de organizaciones.",
+        details: "El grupo Lapsus$ comprometió cuentas de empleados y sistemas de empresas como Okta, Microsoft y NVIDIA, usando ingeniería social y SIM swapping.",
+        impact: "Resaltó el riesgo de depender de proveedores de identidad centralizados y la importancia de la gestión de accesos privilegiados.",
+        image: "https://www.cyberark.com/wp-content/uploads/2023/10/Okta-Breach-Flow-scaled.jpg",
+        imageCaption: "Análisis de CyberArk Lab: Flujo de violación de OKTA"
+      },
+      {
+        year: 2023,
+        text: "Vulnerabilidad MOVEit.",
+        title: "MOVEit Transfer Vulnerability",
+        description: "Vulnerabilidad en MOVEit Transfer explotada por ransomware.",
+        details: "Una vulnerabilidad de SQL injection permitió a atacantes acceder a datos sensibles de más de 2,000 organizaciones, incluyendo grandes empresas y agencias gubernamentales.",
+        impact: "Subrayó la importancia de la gestión de vulnerabilidades y la protección de datos en servicios de transferencia de archivos.",
+        image: "https://www.forescout.com/wp-content/uploads/2023/06/CVE-2023-34362.png",
+        imageCaption: "Resumen de incidente de Explotación en masa de la vulnerabilidad crítica de transferencia de MOVEit"
+      },
+      {
+        year: 2024,
+        text: "NIST aprueba criptografía post-cuántica.",
+        title: "Post-Quantum Cryptography Standards",
+        description: "NIST finaliza los primeros estándares de criptografía resistente a computadoras cuánticas.",
+        details: "Se publican FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) y FIPS 205 (SLH-DSA), iniciando la migración hacia algoritmos resistentes a ataques cuánticos.",
+        impact: "Comienza la transición global hacia criptografía post-cuántica, esencial para proteger datos a largo plazo frente a futuras amenazas cuánticas.",
+        image: "https://www.cryptoquantique.com/wp-content/uploads/2022/07/Diagram-PQC-1600x847.png",
+        imageCaption: "NIST CRYSTALS-Kyber Cumpliant"
+      },
+      {
+        year: 2025,
+        text: "Adopción inicial de ML-KEM/ML-DSA.",
+        title: "Quantum-Safe Migration Begins",
+        description: "Primeras implementaciones de algoritmos post-cuánticos en sistemas críticos.",
+        details: "Se despliegan soluciones híbridas (clásico + post-cuántico) en TLS, VPNs y PKI, mientras se evalúa el rendimiento y la seguridad de los nuevos algoritmos.",
+        impact: "Marca el inicio de una transición de décadas hacia una criptografía resistente a la computación cuántica, protegiendo infraestructuras críticas y datos sensibles.",
+        image: "https://www.certsuperior.com/wp-content/uploads/2024/09/nist-chart.png",
+        imageCaption: "Algoritmos PQC del NIST: Diferencias e Implementación"
+      }
+    ];
+
+    const groups = {
+      d1960s:[1960,1961,1962,1963,1964,1965,1966,1967,1968,1969],
+      d1970s:[1970,1971,1972,1973,1974,1975,1976,1977,1978,1979],
+      d1980s:[1980,1981,1982,1983,1984,1985,1986,1987,1988,1989],
+      d1990s:[1990,1991,1992,1993,1994,1995,1996,1997,1998,1999],
+      d2000s:[2000,2001,2002,2003,2004,2005,2006,2007,2008,2009],
+      d2010s:[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019],
+      d2020s:[2020,2021,2022,2023,2024,2025]
+    };
+
+    function openModal(year) {
+      const item = data.find(d => d.year === year);
+      if (!item) return;
+
+      document.getElementById('modalYear').textContent = item.year;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalDescription').textContent = item.description;
+      document.getElementById('modalDetails').textContent = item.details;
+      document.getElementById('modalImpact').textContent = item.impact;
+
+      // Manejar imagen
+      const imageContainer = document.getElementById('modalImageContainer');
+      const image = document.getElementById('modalImage');
+      const caption = document.getElementById('modalImageCaption');
+
+      if (item.image) {
+        image.src = item.image;
+        image.alt = item.title;
+        caption.textContent = item.imageCaption || '';
+        imageContainer.style.display = 'block';
+      } else {
+        imageContainer.style.display = 'none';
+      }
+
+      document.getElementById('modalOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Cerrar modal al hacer clic en overlay
+    document.getElementById('modalOverlay').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+
+    // Cerrar modal con tecla ESC
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+
+    function render(){
+      for(const [id, years] of Object.entries(groups)){
+        const el = document.getElementById(id);
+        if(!el) continue;
+        el.innerHTML = '';
+        years.forEach(y=>{
+          const item = data.find(d=>d.year===y);
+          if(!item) return;
+          const card = document.createElement('button');
+          card.className = 'card';
+          card.onclick = () => openModal(y);
+          card.innerHTML = `
+            
+            <div class="year">${item.year}</div>
+            <div class="card-content">
+              
+              <div class="card-text">
+                <p>${item.text}</p>
+              </div>
+            </div>`;
+          el.appendChild(card);
+        });
+      }
+    }
+    render();
+  </script>
+</body>
+</html>
